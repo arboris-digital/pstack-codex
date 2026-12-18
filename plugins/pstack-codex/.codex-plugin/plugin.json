@@ -1,0 +1,39 @@
+{
+  "name": "pstack-codex",
+  "version": "0.1.0",
+  "description": "Lauren Tan's pstack for Codex. Investigate, compare designs, delegate work and prove changes in the running product.",
+  "author": {
+    "name": "Arboris Digital"
+  },
+  "homepage": "https://github.com/arboris-digital/pstack-codex",
+  "repository": "https://github.com/arboris-digital/pstack-codex",
+  "license": "MIT",
+  "keywords": [
+    "pstack",
+    "poteto-mode",
+    "verification",
+    "review",
+    "subagents"
+  ],
+  "hooks": "./hooks/hooks.json",
+  "onboardingSkill": "./skills/setup-pstack/SKILL.md",
+  "interface": {
+    "displayName": "pstack for Codex",
+    "shortDescription": "Plan, build and verify changes with pstack",
+    "longDescription": "Choose a playbook for the goal, explore alternatives with independent agents, and verify behavior against the real app. Includes GitHub and Cursor Origin workflows.",
+    "developerName": "Arboris Digital",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "logo": "./assets/logo.png",
+    "defaultPrompt": [
+      "Set up pstack for this project.",
+      "Use poteto-mode to reproduce this bug and prove the fix.",
+      "Use interrogate to challenge my current diff."
+    ]
+  },
+  "skills": "./skills/"
+}

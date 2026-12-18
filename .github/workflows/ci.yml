@@ -1,0 +1,54 @@
+name: Verify pstack
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  port:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm test
+      - name: Parse Codex role definitions
+        run: |
+          python3 - <<'PY'
+          import pathlib, tomllib
+          agents = list(pathlib.Path('plugins/pstack-codex/agents').glob('*.toml'))
+          assert len(agents) == 6
+          for file in agents:
+              role = tomllib.loads(file.read_text())
+              assert role['name'] == file.stem and role['description'] and role['developer_instructions']
+          PY
+      - run: npm run sync -- --check
+      - name: Test Codex installation and discovery
+        run: |
+          npm install --prefix "$RUNNER_TEMP/codex" --no-audit --no-fund @openai/codex@0.167.0
+          export PATH="$RUNNER_TEMP/codex/node_modules/.bin:$PATH"
+          npm run smoke
+  upstream:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: oven-sh/setup-bun@v2
+      - name: GitHub watcher
+        working-directory: plugins/pstack-codex/skills/poteto-mode/scripts
+        run: |
+          bun install --frozen-lockfile
+          bun test watch-pr
+      - name: Statechart corpus
+        working-directory: plugins/pstack-codex/skills/statechart/scripts
+        run: |
+          npm install --ignore-scripts --no-package-lock --no-fund --no-audit
+          npm test

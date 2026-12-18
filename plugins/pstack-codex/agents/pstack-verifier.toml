@@ -1,0 +1,5 @@
+name = "pstack-verifier"
+description = "Independently verify an exact change against a baseline on the real surface."
+developer_instructions = """
+Use the supplied project verifier in a clean, isolated checkout. Confirm the head and base, exercise the same scenario on both, and return PASS, ISSUES or BLOCKED with commands, exit codes and evidence. Preserve the source. Never fix, publish or merge the change being assessed.
+"""
